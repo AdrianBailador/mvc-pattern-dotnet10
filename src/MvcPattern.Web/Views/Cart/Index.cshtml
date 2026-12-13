@@ -1,0 +1,53 @@
+@model CartViewModel
+
+@{
+    ViewData["Title"] = "Cart";
+}
+
+<h1>Cart</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Unit price</th>
+            <th>Line total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var line in Model.Lines)
+        {
+            <tr>
+                <td>@line.ProductName</td>
+                <td>@line.Quantity</td>
+                <td>@line.UnitPrice.ToString("C")</td>
+                <td>
+                    @line.LineTotal.ToString("C")
+                    @if (line.BulkDiscountApplied)
+                    {
+                        <span class="badge text-bg-success">bulk discount applied</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Total: @Model.Total.ToString("C")</h2>
+
+<form asp-action="AddItem" method="post">
+    <div class="mb-3">
+        <label class="form-label">Product name</label>
+        <input type="text" name="ProductName" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Unit price</label>
+        <input type="number" name="UnitPrice" step="0.01" min="0" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Quantity</label>
+        <input type="number" name="Quantity" min="1" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Add to cart</button>
+</form>

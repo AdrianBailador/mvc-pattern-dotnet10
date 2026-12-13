@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MvcPattern.Domain/MvcPattern.Domain.csproj" />
+    <Project Path="src/MvcPattern.Infrastructure/MvcPattern.Infrastructure.csproj" />
+    <Project Path="src/MvcPattern.Web/MvcPattern.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MvcPattern.Tests/MvcPattern.Tests.csproj" />
+  </Folder>
+</Solution>
